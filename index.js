@@ -29,7 +29,9 @@ const corsOptions = rawOrigins.length
   : { origin: true, credentials: corsCredentials } // allow all in dev if not set
 
 app.use(cors(corsOptions));
-app.use(express.json())
+// Increase body size limit to allow PDF base64 uploads from Booking form
+app.use(express.json({ limit: process.env.JSON_BODY_LIMIT || '15mb' }))
+app.use(express.urlencoded({ extended: true, limit: process.env.JSON_BODY_LIMIT || '15mb' }))
 // Basic health checks
 app.get('/', (req, res) => res.status(200).send('OK'))
 app.get('/healthz', (req, res) => res.status(200).json({ status: 'ok' }))
